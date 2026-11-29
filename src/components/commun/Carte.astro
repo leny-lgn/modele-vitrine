@@ -16,7 +16,10 @@ const existe = imageExiste(site.slug, FICHIER_CARTE);
 const image = {
   fichier: FICHIER_CARTE,
   format: FORMAT_CARTE,
-  alt: `Carte de la zone d’intervention autour de ${ville}`,
+  alt:
+    site.zone.rayonKm && site.zone.carte
+      ? `Carte de la zone d’intervention : cercle de ${site.zone.rayonKm} km autour de ${ville}`
+      : `Carte de la zone d’intervention autour de ${ville}`,
 };
 // Cercle de la zone d'intervention, tracé par-dessus l'image (repère 3:2, comme FORMAT_CARTE).
 const repere = { largeur: 1500, hauteur: 1000 };
@@ -59,12 +62,6 @@ const consigne =
     )
   }
   <figcaption>
-    {cercle && (
-      <span class="carte-legende">
-        <span class="carte-pastille" aria-hidden="true" />
-        Zone d’intervention : {site.zone.rayonKm}&nbsp;km autour de {ville}
-      </span>
-    )}
     <a href={lienCarte} rel="noopener" target="_blank">
       Voir l’adresse sur OpenStreetMap<span class="visuellement-cache"> (nouvel onglet)</span>
     </a>
@@ -106,22 +103,6 @@ const consigne =
     vector-effect: non-scaling-stroke;
   }
 
-  .carte-legende {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .carte-pastille {
-    width: 0.875rem;
-    height: 0.875rem;
-    flex: none;
-    align-self: flex-start;
-    margin-top: 0.3em;
-    border: 2px solid var(--couleur-zone);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--couleur-zone) 10%, transparent);
-  }
 
   .carte figcaption {
     margin-top: 0.5rem;
