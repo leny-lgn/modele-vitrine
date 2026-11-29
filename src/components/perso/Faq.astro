@@ -33,7 +33,7 @@ const email = aCompleter(MOI.email) ? undefined : MOI.email;
 </div>
 <aside class="faq-autre" aria-label="Poser une autre question">
   <p class="fa-titre">{typoFr('Une autre question ?')}</p>
-  <p><T texte={typoFr(`Appelez-moi ou écrivez-moi. Disponible ${MOI.disponibilites}.`)} /></p>
+  <p><T texte={typoFr(`Appelez-moi ou écrivez-moi. ${MOI.disponibilites}.`)} /></p>
   <Appeler />
   {email && <p class="fa-email">Ou par e-mail&nbsp;: <a href={`mailto:${email}`}>{email}</a></p>}
 </aside>

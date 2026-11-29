@@ -17,9 +17,6 @@ import { typoFr } from '../lib/typo-fr';
 import { LIEN_GRILLE, LIEN_TARIFS } from '../lib/liens';
 
 const description = MOI.accroche;
-// « 7/7, réponse dans la journée (le plus souvent…) » : sans la précision entre parenthèses,
-// qui reste sur la page Contact.
-const dispoCourte = MOI.disponibilites.replace(/\s*\(.*\)\s*$/, '');
 const autreMetier = typoFr(
   'Votre métier n’est pas encore dans les modèles ? Le site se construit de la même façon : appelez-moi pour en parler.',
 );
@@ -39,7 +36,7 @@ const autreMetier = typoFr(
         <p class="ap-bref"><T texte={MOI.enBref} /></p>
       </div>
       <div class="ap-contact">
-        <p class="ap-dispo"><Pastille />Disponible <T texte={dispoCourte} /></p>
+        <p class="ap-dispo"><Pastille /><T texte={MOI.disponibilites} /></p>
         <p class="ap-prix">
           Site complet dès <strong class="mono"><T texte={prixPlancher()} /></strong>
         </p>
