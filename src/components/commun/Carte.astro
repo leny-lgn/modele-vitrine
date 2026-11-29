@@ -18,6 +18,16 @@ const image = {
   format: FORMAT_CARTE,
   alt: `Carte de la zone d’intervention autour de ${ville}`,
 };
+// Cercle de la zone d'intervention, tracé par-dessus l'image (repère 3:2, comme FORMAT_CARTE).
+const repere = { largeur: 1500, hauteur: 1000 };
+const cercle =
+  existe && site.zone.rayonKm && site.zone.carte
+    ? {
+        cx: site.zone.carte.centreX * repere.largeur,
+        cy: site.zone.carte.centreY * repere.hauteur,
+        r: Math.round((site.zone.rayonKm / site.zone.carte.kmLargeur) * repere.largeur),
+      }
+    : undefined;
 const consigne =
   `Capture d’OpenStreetMap centrée sur ${ville}` +
   (site.zone.rayonKm ? `, montrant environ ${site.zone.rayonKm} km autour` : '') +
@@ -28,7 +38,20 @@ const consigne =
   {
     existe ? (
       <a href={lienCarte} rel="noopener" target="_blank">
-        <CadreImage site={site} image={image} sizes="(min-width: 48rem) 50vw, 100vw" />
+        <span class="carte-cadre">
+          <CadreImage site={site} image={image} sizes="(min-width: 48rem) 50vw, 100vw" />
+          {cercle && (
+            <svg
+              class="carte-zone"
+              viewBox={`0 0 ${repere.largeur} ${repere.hauteur}`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <circle cx={cercle.cx} cy={cercle.cy} r={cercle.r} class="carte-zone-aire" />
+              <circle cx={cercle.cx} cy={cercle.cy} r="9" class="carte-zone-centre" />
+            </svg>
+          )}
+        </span>
         <span class="visuellement-cache"> (ouvre OpenStreetMap dans un nouvel onglet)</span>
       </a>
     ) : (
@@ -36,6 +59,12 @@ const consigne =
     )
   }
   <figcaption>
+    {cercle && (
+      <span class="carte-legende">
+        <span class="carte-pastille" aria-hidden="true" />
+        Zone d’intervention : {site.zone.rayonKm}&nbsp;km autour de {ville}
+      </span>
+    )}
     <a href={lienCarte} rel="noopener" target="_blank">
       Voir l’adresse sur OpenStreetMap<span class="visuellement-cache"> (nouvel onglet)</span>
     </a>
@@ -43,6 +72,57 @@ const consigne =
 </figure>
 
 <style>
+  .carte-cadre {
+    position: relative;
+    display: block;
+  }
+
+  .carte-cadre :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .carte-zone {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .carte-zone-aire {
+    fill: var(--couleur-zone);
+    fill-opacity: 0.1;
+    stroke: var(--couleur-zone);
+    stroke-width: 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .carte-zone-centre {
+    fill: var(--couleur-zone);
+    stroke: #ffffff;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .carte-legende {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .carte-pastille {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    align-self: flex-start;
+    margin-top: 0.3em;
+    border: 2px solid var(--couleur-zone);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--couleur-zone) 10%, transparent);
+  }
+
   .carte figcaption {
     margin-top: 0.5rem;
     font-size: 0.9375rem;

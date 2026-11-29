@@ -28,6 +28,7 @@
   --cuivre-clair: #db8a55; /* ardoise dessus : 5,4:1 */
   --vert-ok-fonce: #2a7353; /* sur zinc : 5,1:1 */
   --vert-ok-clair: #5fbf8e; /* sur ardoise : 6,5:1 */
+  --rouge-zone: #c8102e; /* contour de la zone sur la carte ; sur zinc : 5,4:1 */
 
   /* Jetons génériques lus par les composants communs */
   --couleur-fond: var(--blanc-zinc);
@@ -38,6 +39,7 @@
   --couleur-accent-texte: #ffffff;
   --couleur-lien: var(--cuivre-fonce);
   --couleur-ok: var(--vert-ok-fonce);
+  --couleur-zone: var(--rouge-zone);
   --couleur-focus: var(--ardoise);
 
   /* Typographie : une famille, deux largeurs */

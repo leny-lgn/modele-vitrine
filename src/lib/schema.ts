@@ -66,6 +66,14 @@ export const siteSchema = z.looseObject({
   zone: z.object({
     rayonKm: z.number().positive().optional(),
     communes: z.array(texte).min(1, 'au moins une commune'),
+    /** Position du centre sur carte.webp (0 à 1) et largeur couverte en km : écrit par `npm run carte`. */
+    carte: z
+      .object({
+        centreX: z.number().min(0).max(1),
+        centreY: z.number().min(0).max(1),
+        kmLargeur: z.number().positive(),
+      })
+      .optional(),
   }),
   services: z
     .array(

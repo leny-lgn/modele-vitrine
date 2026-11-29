@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "images": "node scripts/images.mjs",
+    "carte": "node scripts/carte.mjs",
     "captures": "node scripts/captures.mjs",
     "variantes": "node scripts/variantes.mjs",
     "check": "astro check"
