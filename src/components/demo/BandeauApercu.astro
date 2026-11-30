@@ -2,14 +2,14 @@
 // Bandeau fixe des aperçus personnalisés (mode aperçu) : la page ne doit jamais pouvoir passer
 // pour le site officiel du commerce. Toujours rendu quand `apercu` est présent.
 interface Props {
-  apercu: { pour: string; lien: string };
+  apercu: { pour: string; lien: string; mention?: string };
 }
 const { apercu } = Astro.props;
 ---
 
 <p class="bandeau-apercu" role="note" data-bandeau-apercu>
   Aperçu préparé par <a href={apercu.lien}>Haute Lice</a> pour {apercu.pour} — non publié, sans engagement.{' '}
-  <span class="bandeau-apercu-detail">Textes, photos, horaires, tarifs et réalisations sont des exemples à remplacer.</span>
+  <span class="bandeau-apercu-detail">{apercu.mention ?? 'Textes, photos, horaires, tarifs et réalisations sont des exemples à remplacer.'}</span>
 </p>
 
 <style>

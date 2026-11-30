@@ -22,7 +22,14 @@ interface Props {
   groupe?: string;
 }
 const { site, class: classe, groupe } = Astro.props;
-const confiance = (site.confiance ?? {}) as { avis?: Avis[]; avisExemples?: Avis[] };
+const confiance = (site.confiance ?? {}) as {
+  avis?: Avis[];
+  avisExemples?: Avis[];
+  /** Note Google réelle (aperçus) : la note et le nombre d'avis seulement, jamais le texte des avis. */
+  noteGoogle?: { note: number; nombre: number };
+};
+const noteGoogle = !groupe && confiance.noteGoogle?.note && confiance.noteGoogle?.nombre ? confiance.noteGoogle : undefined;
+const virgule = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const valides = (liste?: Avis[]) =>
   (liste ?? []).filter((a) => a?.texte && a?.auteur && (!groupe || a.groupe === groupe));
 const avis = valides(confiance.avis);
@@ -30,6 +37,14 @@ const fictifs = avis.length === 0 && site.demo ? valides(confiance.avisExemples)
 const exemples = avis.length === 0 && fictifs.length === 0 && site.demo && !groupe;
 ---
 
+{
+  noteGoogle && (
+    <p class:list={['note-google', classe]}>
+      <span class="ng-note chiffres">{virgule(noteGoogle.note)}&#8239;★</span>
+      <span class="ng-texte">sur Google · {noteGoogle.nombre}&nbsp;avis</span>
+    </p>
+  )
+}
 {
   avis.length > 0 && (
     <div class:list={['avis-reels', classe]}>
@@ -125,6 +140,21 @@ const exemples = avis.length === 0 && fictifs.length === 0 && site.demo && !grou
 </script>
 
 <style>
+  .note-google {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: var(--espace-2, 1rem);
+  }
+  .ng-note {
+    font-size: var(--taille-3, 2rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .ng-texte {
+    font-weight: 600;
+  }
   @media (max-width: 47.99rem) {
     .av-replie > li:nth-child(n + 2) {
       display: none;

@@ -41,6 +41,8 @@ const urgences = site.urgences?.actif ? site.urgences : undefined;
 
 const hero = site.images.hero;
 // Démo sans photo : le cadre (chemin, prompt, bouton Copier) reste lisible au-dessus de la plaque.
+// Aperçu : la note Google réelle prend une ligne de la grille au-dessus des avis.
+const avecNoteGoogle = !!(site.confiance as { noteGoogle?: unknown } | undefined)?.noteGoogle;
 const heroAttente = !!hero && !imageExiste(dossierImages(site), hero.fichier);
 const imgInstallation = installation?.image ? site.images[installation.image] : undefined;
 const imgRenovation = renovation?.image ? site.images[renovation.image] : undefined;
@@ -312,7 +314,7 @@ const sansCesure = (t: string) =>
     }
   </section>
 
-  <section class="section-p pg surface-carrelage" aria-labelledby="t-avis" style="--rangs: 1">
+  <section class="section-p pg surface-carrelage" aria-labelledby="t-avis" style={`--rangs: ${avecNoteGoogle ? 2 : 1}`}>
     <Titre id="t-avis">Avis</Titre>
     {
       imgProprete && (

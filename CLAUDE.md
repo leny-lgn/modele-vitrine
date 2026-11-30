@@ -41,7 +41,9 @@ Premier secteur : **plombier** (brief : `docs/briefs/plombier.md`).
 - Construit uniquement ces aperçus, sous `/<slug>/` ; champ `apercu: { pour, modele, lien }` obligatoire ;
   images de la maquette (`apercu.modele`, via `dossierImages()` de `src/lib/images.mjs`).
 - Bandeau `BandeauApercu` (« Aperçu préparé par Haute Lice pour … — non publié, sans engagement »),
-  noindex, ni lien canonique ni JSON-LD, ni menu « Modèles », ni carte, ni adresse postale.
+  noindex, ni lien canonique ni JSON-LD, ni menu « Modèles », ni adresse postale. Carte : seulement
+  `apercu.carte` (carte de la commune fournie par l'outil). `apercu.mention` = 2e ligne du bandeau.
+  `confiance.noteGoogle` ({ note, nombre }) : note Google réelle au-dessus des avis (jamais le texte des avis).
 
 ## Les trois gammes
 | | Essentiel | Vitrine | Premium |

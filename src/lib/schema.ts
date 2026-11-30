@@ -42,7 +42,15 @@ export const siteSchema = z.looseObject({
    * pour = nom du commerce (bandeau), modele = slug de la maquette (images), lien = site de l'auteur.
    */
   apercu: z
-    .object({ pour: texte, modele: z.string().regex(/^[a-z0-9-]+$/), lien: z.url() })
+    .object({
+      pour: texte,
+      modele: z.string().regex(/^[a-z0-9-]+$/),
+      lien: z.url(),
+      /** Deuxième ligne du bandeau : ce qui est réel et ce qui est un exemple. */
+      mention: z.string().optional(),
+      /** Carte de la commune (image servie à côté des aperçus, ex. /cartes/29019.webp), avec attribution. */
+      carte: z.string().regex(/^\/cartes\/[a-z0-9-]+\.webp$/).optional(),
+    })
     .optional(),
   nom: texte,
   accroche: texte,

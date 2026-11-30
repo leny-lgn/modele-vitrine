@@ -24,7 +24,7 @@ const image = {
 // Cercle de la zone d'intervention, tracé par-dessus l'image (repère 3:2, comme FORMAT_CARTE).
 const repere = { largeur: 1500, hauteur: 1000 };
 const cercle =
-  existe && site.zone.rayonKm && site.zone.carte
+  (existe || site.apercu?.carte) && site.zone.rayonKm && site.zone.carte
     ? {
         cx: site.zone.carte.centreX * repere.largeur,
         cy: site.zone.carte.centreY * repere.hauteur,
@@ -37,6 +37,27 @@ const consigne =
   `. Garder la mention « © les contributeurs d’OpenStreetMap » visible. Exporter en WebP.`;
 ---
 
+{site.apercu?.carte && (
+<figure class:list={['carte', classe]}>
+  <a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(ville)}`} rel="noopener" target="_blank">
+    <span class="carte-cadre">
+      <img src={site.apercu.carte} width="1500" height="1000" loading="lazy" decoding="async"
+        alt={site.zone.rayonKm ? `Carte de la zone d’intervention : cercle de ${site.zone.rayonKm} km autour de ${ville}` : `Carte autour de ${ville}`} />
+      {cercle && (
+        <svg class="carte-zone" viewBox={`0 0 ${repere.largeur} ${repere.hauteur}`} preserveAspectRatio="none" aria-hidden="true">
+          <circle cx={cercle.cx} cy={cercle.cy} r={cercle.r} class="carte-zone-aire" />
+          <circle cx={cercle.cx} cy={cercle.cy} r="9" class="carte-zone-centre" />
+        </svg>
+      )}
+    </span>
+    <span class="visuellement-cache"> (ouvre OpenStreetMap dans un nouvel onglet)</span>
+  </a>
+  <figcaption>
+    {site.zone.rayonKm && <>Rayon de {site.zone.rayonKm}&nbsp;km (exemple). </>}
+    <small>© les contributeurs d’OpenStreetMap</small>
+  </figcaption>
+</figure>
+)}
 {!site.apercu && (
 <figure class:list={['carte', classe]}>
   {
