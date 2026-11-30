@@ -8,11 +8,31 @@ const { apercu } = Astro.props;
 ---
 
 <p class="bandeau-apercu" role="note" data-bandeau-apercu>
-  Aperçu préparé par <a href={apercu.lien}>Haute Lice</a> pour {apercu.pour} — non publié, sans engagement.
+  Aperçu préparé par <a href={apercu.lien}>Haute Lice</a> pour {apercu.pour} — non publié, sans engagement.{' '}
   <span class="bandeau-apercu-detail">Textes, photos, horaires, tarifs et réalisations sont des exemples à remplacer.</span>
 </p>
 
 <style>
+  /* Bandeau + en-tête du site empilés : sur grand écran ils restent ensemble en haut (l'en-tête
+     Premium y est collant), jamais l'un sous l'autre. Plus petit : seul le bandeau reste en haut. */
+  :global(.pile-apercu) {
+    display: contents;
+  }
+  @media (min-width: 72rem) {
+    :global(.pile-apercu) {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    :global(.pile-apercu) .bandeau-apercu {
+      position: static;
+    }
+    :global(.pile-apercu .entete-p) {
+      position: relative !important; /* l'en-tête Premium est collant à lui seul : ici c'est la pile qui l'est */
+    }
+  }
+
   .bandeau-apercu {
     position: sticky;
     top: 0;
@@ -33,5 +53,16 @@ const { apercu } = Astro.props;
   .bandeau-apercu-detail {
     display: block;
     opacity: 0.8;
+  }
+  /* Téléphone (là où s'ouvre le lien du SMS) : même texte, plus compact. */
+  @media (max-width: 40rem) {
+    .bandeau-apercu {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.6875rem;
+      line-height: 1.35;
+    }
+    .bandeau-apercu-detail {
+      display: inline;
+    }
   }
 </style>

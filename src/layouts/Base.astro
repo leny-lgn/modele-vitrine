@@ -43,8 +43,19 @@ const favicon = imageExiste(dossierImages(site), 'favicon.svg') ? urlImage(dossi
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-    {site.apercu ? <BandeauApercu apercu={site.apercu} /> : <BandeauDemo demo={site.demo} />}
-    <slot name="entete" />
+    {
+      site.apercu ? (
+        <div class="pile-apercu">
+          <BandeauApercu apercu={site.apercu} />
+          <slot name="entete" />
+        </div>
+      ) : (
+        <>
+          <BandeauDemo demo={site.demo} />
+          <slot name="entete" />
+        </>
+      )
+    }
     <main id="contenu" tabindex="-1">
       <slot />
     </main>

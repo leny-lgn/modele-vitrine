@@ -27,11 +27,11 @@ const { nom, class: classe } = Astro.props;
     gap: 0.4em;
   }
 
-  /* Grand écran : le nom tient sur une ligne. Tablette : il peut passer sur deux, comme avant. */
-  @media (min-width: 64rem) {
-    .marque-nom {
-      white-space: nowrap;
-    }
+  /* Grand écran : le nom tient sur une ligne s'il y a la place ; un nom trop long pour la barre
+     passe sur deux lignes équilibrées plutôt que de déborder sur le menu. */
+  .marque-nom {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .marque-te {
