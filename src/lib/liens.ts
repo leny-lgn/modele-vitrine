@@ -2,11 +2,12 @@
 // Les modèles de démonstration vivent sous /modeles/<slug>/ ; le site personnel est à la racine.
 // Pour publier un site client à la racine de son domaine, il suffira de changer `racineSite`.
 import type { Site, CleePage } from './schema';
+import { MODE_APERCU } from './apercu';
 
 export type CibleLien = CleePage | 'mentions-legales' | 'confidentialite';
 
-/** Préfixe commun à tous les modèles de démonstration. */
-export const PREFIXE_MODELES = '/modeles/';
+/** Préfixe commun à tous les modèles de démonstration ; à la racine en mode aperçu (/<slug>/). */
+export const PREFIXE_MODELES = MODE_APERCU ? '/' : '/modeles/';
 
 export function racineSite(site: Pick<Site, 'slug'>): string {
   return `${PREFIXE_MODELES}${site.slug}/`;

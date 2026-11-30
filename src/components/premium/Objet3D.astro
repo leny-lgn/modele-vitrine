@@ -10,7 +10,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Site } from '../../lib/schema';
-import { RACINE } from '../../lib/images.mjs';
+import { RACINE, dossierImages } from '../../lib/images.mjs';
 
 interface Props {
   site: Site;
@@ -23,7 +23,7 @@ const actif = !!o?.actif;
 let src = '';
 let poster = '';
 if (o && actif) {
-  const dossier = `public/models/${site.slug}`;
+  const dossier = `public/models/${dossierImages(site)}`;
   const glb = join(RACINE, dossier, o.fichier);
   const img = join(RACINE, dossier, o.poster);
   const manquants = [glb, img].filter((f) => !existsSync(f));
@@ -38,8 +38,8 @@ if (o && actif) {
   if (taille > 2 * 1024 * 1024) {
     throw new Error(`\n\n${o.fichier} pèse ${(taille / 1024 / 1024).toFixed(1)} Mo : 2 Mo au maximum.\n`);
   }
-  src = `/models/${site.slug}/${o.fichier}`;
-  poster = `/models/${site.slug}/${o.poster}`;
+  src = `/models/${dossierImages(site)}/${o.fichier}`;
+  poster = `/models/${dossierImages(site)}/${o.poster}`;
 }
 ---
 

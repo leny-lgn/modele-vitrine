@@ -35,6 +35,14 @@ Premier secteur : **plombier** (brief : `docs/briefs/plombier.md`).
   les anciennes adresses `/<slug>/`). Adresse publique : `site` dans `astro.config.mjs`.
 - `public/images/<slug>/`, `public/models/<slug>/` (fichiers .glb), `public/fonts/`.
 
+## Mode aperçu (outil de prospection)
+- Activé seulement par la variable `APERCUS_DIR` (dossier de JSON d'aperçus, un par prospect),
+  utilisée par `../prospection` (`python -m prospection.apercus`). Sans elle, le build est inchangé.
+- Construit uniquement ces aperçus, sous `/<slug>/` ; champ `apercu: { pour, modele, lien }` obligatoire ;
+  images de la maquette (`apercu.modele`, via `dossierImages()` de `src/lib/images.mjs`).
+- Bandeau `BandeauApercu` (« Aperçu préparé par Haute Lice pour … — non publié, sans engagement »),
+  noindex, ni lien canonique ni JSON-LD, ni menu « Modèles », ni carte, ni adresse postale.
+
 ## Les trois gammes
 | | Essentiel | Vitrine | Premium |
 |---|---|---|---|

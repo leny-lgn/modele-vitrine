@@ -5,7 +5,7 @@
 // sur l'ardoise. Aucune animation.
 import type { Site } from '../../lib/schema';
 import CadreImage from '../demo/CadreImage.astro';
-import { imageExiste } from '../../lib/images.mjs';
+import { imageExiste, dossierImages } from '../../lib/images.mjs';
 
 interface Props {
   site: Site;
@@ -16,7 +16,7 @@ interface Props {
 const { site, interieur = 'page-v', class: classe } = Astro.props;
 const b = site.bandeau;
 const image = b ? site.images[b.image] : undefined;
-const avecPhoto = !!image && imageExiste(site.slug, image.fichier);
+const avecPhoto = !!image && imageExiste(dossierImages(site), image.fichier);
 ---
 
 {

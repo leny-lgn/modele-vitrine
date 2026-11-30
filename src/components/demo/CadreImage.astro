@@ -13,8 +13,7 @@ import {
   imageExiste,
   lireFormat,
   promptComplet,
-  nomVariante,
-} from '../../lib/images.mjs';
+  nomVariante, dossierImages } from '../../lib/images.mjs';
 
 interface Props {
   site: Pick<Site, 'slug' | 'secteur' | 'demo'>;
@@ -29,24 +28,24 @@ interface Props {
 
 const { site, image, prioritaire = false, sizes = '100vw', class: classe, consigne } = Astro.props;
 const format = lireFormat(image.format);
-const existe = imageExiste(site.slug, image.fichier);
+const existe = imageExiste(dossierImages(site), image.fichier);
 
 let img: { src: string; srcset?: string; width: number; height: number } | undefined;
 if (existe) {
-  const meta = await sharp(join(RACINE, cheminRelatif(site.slug, image.fichier))).metadata();
+  const meta = await sharp(join(RACINE, cheminRelatif(dossierImages(site), image.fichier))).metadata();
   const width = meta.width ?? format.largeur;
   const height = meta.height ?? format.hauteur;
-  const src = urlImage(site.slug, image.fichier);
+  const src = urlImage(dossierImages(site), image.fichier);
   const variantes = LARGEURS.filter(
-    (l) => l < width && existsSync(join(RACINE, cheminRelatif(site.slug, nomVariante(image.fichier, l)))),
+    (l) => l < width && existsSync(join(RACINE, cheminRelatif(dossierImages(site), nomVariante(image.fichier, l)))),
   );
   // srcset 400/800/1600 seulement : l'original (jusqu'à 4 Mo) n'est jamais servi quand des
   // variantes existent ; la plus grande variante sert aussi de src. width/height = proportions.
   const plusGrande = variantes.at(-1);
   img = {
-    src: plusGrande ? urlImage(site.slug, nomVariante(image.fichier, plusGrande)) : src,
+    src: plusGrande ? urlImage(dossierImages(site), nomVariante(image.fichier, plusGrande)) : src,
     srcset: variantes.length
-      ? variantes.map((l) => `${urlImage(site.slug, nomVariante(image.fichier, l))} ${l}w`).join(', ')
+      ? variantes.map((l) => `${urlImage(dossierImages(site), nomVariante(image.fichier, l))} ${l}w`).join(', ')
       : undefined,
     width,
     height,
@@ -77,7 +76,7 @@ const ratio = format.css ?? `${format.largeur} / ${format.hauteur}`;
         <figcaption>
           <p class="ci-titre">Image à déposer</p>
           <p class="ci-chemin">
-            <code set:html={cheminRelatif(site.slug, image.fichier).split("/").join("/<wbr>")} />
+            <code set:html={cheminRelatif(dossierImages(site), image.fichier).split("/").join("/<wbr>")} />
           </p>
           <p class="ci-format">
             Format {image.format} · {format.largeur} × {format.hauteur} px

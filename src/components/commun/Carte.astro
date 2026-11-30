@@ -3,16 +3,16 @@
 // Fichier attendu : public/images/<slug>/carte.webp (capture d'OpenStreetMap).
 import type { Site } from '../../lib/schema';
 import CadreImage from '../demo/CadreImage.astro';
-import { FICHIER_CARTE, FORMAT_CARTE, imageExiste } from '../../lib/images.mjs';
+import { FICHIER_CARTE, FORMAT_CARTE, imageExiste, dossierImages } from '../../lib/images.mjs';
 
 interface Props {
-  site: Pick<Site, 'slug' | 'secteur' | 'demo' | 'adresse' | 'zone'>;
+  site: Pick<Site, 'slug' | 'secteur' | 'demo' | 'adresse' | 'zone' | 'apercu'>;
   class?: string;
 }
 const { site, class: classe } = Astro.props;
 const { rue, codePostal, ville } = site.adresse;
 const lienCarte = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${rue}, ${codePostal} ${ville}`)}`;
-const existe = imageExiste(site.slug, FICHIER_CARTE);
+const existe = imageExiste(dossierImages(site), FICHIER_CARTE);
 const image = {
   fichier: FICHIER_CARTE,
   format: FORMAT_CARTE,
@@ -37,6 +37,7 @@ const consigne =
   `. Garder la mention « © les contributeurs d’OpenStreetMap » visible. Exporter en WebP.`;
 ---
 
+{!site.apercu && (
 <figure class:list={['carte', classe]}>
   {
     existe ? (
@@ -67,6 +68,7 @@ const consigne =
     </a>
   </figcaption>
 </figure>
+)}
 
 <style>
   .carte-cadre {

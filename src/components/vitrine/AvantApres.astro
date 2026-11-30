@@ -7,7 +7,7 @@
 // Aucune animation : c'est une manipulation directe, l'image suit le doigt.
 import type { ImageSite, Site } from '../../lib/schema';
 import CadreImage from '../demo/CadreImage.astro';
-import { imageExiste } from '../../lib/images.mjs';
+import { imageExiste, dossierImages } from '../../lib/images.mjs';
 
 interface Props {
   site: Pick<Site, 'slug' | 'secteur' | 'demo'>;
@@ -19,7 +19,7 @@ interface Props {
   class?: string;
 }
 const { site, avant, apres, titre, sizes = '(min-width: 64rem) 60rem, 100vw', class: classe } = Astro.props;
-const pret = imageExiste(site.slug, avant.fichier) && imageExiste(site.slug, apres.fichier);
+const pret = imageExiste(dossierImages(site), avant.fichier) && imageExiste(dossierImages(site), apres.fichier);
 ---
 
 <div class:list={['avant-apres', classe]} data-avant-apres={pret ? '' : undefined}>

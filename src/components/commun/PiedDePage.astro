@@ -47,9 +47,7 @@ const services = site.services.map((g) => ({
             {telephoneFr(site.telephone)}
           </a>
           <address>
-            {site.adresse.rue}
-            <br />
-            {site.adresse.codePostal}&nbsp;{site.adresse.ville}
+            {site.apercu ? site.adresse.ville : <>{site.adresse.rue}<br />{site.adresse.codePostal}&nbsp;{site.adresse.ville}</>}
             {email && (
               <>
                 <br />
@@ -98,8 +96,7 @@ const services = site.services.map((g) => ({
     <p class="pdp-nom">{site.nom}</p>
     {!essentiel && (
     <address>
-      {site.adresse.rue}<br />
-      {site.adresse.codePostal}&nbsp;{site.adresse.ville}<br />
+      {site.apercu ? site.adresse.ville : <>{site.adresse.rue}<br />{site.adresse.codePostal}&nbsp;{site.adresse.ville}</>}<br />
       <a href={telHref(site.telephone)} class="chiffres pdp-tel-v">{telephoneFr(site.telephone)}</a>
       {
         email && (

@@ -7,6 +7,14 @@ export const RACINE = process.cwd();
 export const LARGEURS = [400, 800, 1600];
 export const DOSSIER_VARIANTES = '_variantes';
 
+/**
+ * Dossier d'images d'un site : le sien, ou celui de sa maquette pour un aperçu
+ * (mode aperçu, APERCUS_DIR : les images sont toujours celles de la maquette).
+ */
+export function dossierImages(site) {
+  return site.apercu?.modele ?? site.slug;
+}
+
 /** Chemin public d'une image : /images/<slug>/<fichier> */
 export function urlImage(slug, fichier) {
   return `/images/${slug}/${fichier}`;

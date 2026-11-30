@@ -1,0 +1,37 @@
+---
+// Bandeau fixe des aperçus personnalisés (mode aperçu) : la page ne doit jamais pouvoir passer
+// pour le site officiel du commerce. Toujours rendu quand `apercu` est présent.
+interface Props {
+  apercu: { pour: string; lien: string };
+}
+const { apercu } = Astro.props;
+---
+
+<p class="bandeau-apercu" role="note" data-bandeau-apercu>
+  Aperçu préparé par <a href={apercu.lien}>Haute Lice</a> pour {apercu.pour} — non publié, sans engagement.
+  <span class="bandeau-apercu-detail">Textes, photos, horaires, tarifs et réalisations sont des exemples à remplacer.</span>
+</p>
+
+<style>
+  .bandeau-apercu {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: #1f2427;
+    color: #f4f1ea;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .bandeau-apercu a {
+    color: #e3c27a;
+    font-weight: 600;
+  }
+  .bandeau-apercu-detail {
+    display: block;
+    opacity: 0.8;
+  }
+</style>

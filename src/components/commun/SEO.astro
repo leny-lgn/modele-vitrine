@@ -5,7 +5,7 @@ import { infosSecteur } from '../../lib/secteurs';
 import { horairesJsonLd } from '../../lib/horaires';
 import { telInternational } from '../../lib/typo-fr';
 import { contientAVerifier } from '../../lib/texte';
-import { imageExiste, urlImage } from '../../lib/images.mjs';
+import { imageExiste, urlImage, dossierImages } from '../../lib/images.mjs';
 import { lienSite } from '../../lib/liens';
 
 interface Props {
@@ -19,7 +19,7 @@ const absolue = (chemin: string) => new URL(chemin, Astro.site).href;
 const canonique = absolue(Astro.url.pathname);
 const partage = site.images.partage;
 const imagePartage =
-  partage && imageExiste(site.slug, partage.fichier) ? absolue(urlImage(site.slug, partage.fichier)) : undefined;
+  partage && imageExiste(dossierImages(site), partage.fichier) ? absolue(urlImage(dossierImages(site), partage.fichier)) : undefined;
 
 const propre = (v: string | undefined) => (v && !contientAVerifier(v) ? v : undefined);
 
@@ -47,15 +47,15 @@ const jsonLdTexte = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
 <title>{titre}</title>
 <meta name="description" content={description} />
-{site.demo && <meta name="robots" content="noindex, nofollow" />}
-<link rel="canonical" href={canonique} />
+{(site.demo || site.apercu) && <meta name="robots" content="noindex, nofollow" />}
+{!site.apercu && <link rel="canonical" href={canonique} />}
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content={site.nom} />
 <meta property="og:title" content={titre} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonique} />
+{!site.apercu && <meta property="og:url" content={canonique} />}
 {
   imagePartage && (
     <>
@@ -68,4 +68,5 @@ const jsonLdTexte = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   )
 }
 
-<script type="application/ld+json" set:html={jsonLdTexte} />
+{/* Aperçu : pas de données structurées, la page ne doit jamais se présenter comme le site du commerce. */}
+{!site.apercu && <script type="application/ld+json" set:html={jsonLdTexte} />}

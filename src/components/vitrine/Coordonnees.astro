@@ -22,8 +22,7 @@ const urgences = site.urgences?.actif ? site.urgences : undefined;
   {urgences?.plage && <p class="cv-urgences">Urgences&nbsp;: {urgences.plage}</p>}
   <p>
     {site.nom}<br />
-    {site.adresse.rue}<br />
-    {site.adresse.codePostal}&nbsp;{site.adresse.ville}
+    {site.apercu ? site.adresse.ville : <>{site.adresse.rue}<br />{site.adresse.codePostal}&nbsp;{site.adresse.ville}</>}
   </p>
   {
     email && (

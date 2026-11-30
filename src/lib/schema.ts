@@ -37,6 +37,13 @@ export const siteSchema = z.looseObject({
   secteur: z.string().regex(/^[a-z0-9-]+$/, 'secteur en minuscules'),
   gamme: z.enum(GAMMES),
   demo: z.boolean(),
+  /**
+   * Aperçu personnalisé pour un prospect (mode aperçu, APERCUS_DIR seulement) :
+   * pour = nom du commerce (bandeau), modele = slug de la maquette (images), lien = site de l'auteur.
+   */
+  apercu: z
+    .object({ pour: texte, modele: z.string().regex(/^[a-z0-9-]+$/), lien: z.url() })
+    .optional(),
   nom: texte,
   accroche: texte,
   /** Trois ou quatre faits courts sous le hero (« Devis gratuit et écrit »…), tirés de ce que l'artisan fournit. */

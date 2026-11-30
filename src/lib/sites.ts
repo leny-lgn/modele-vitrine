@@ -1,6 +1,7 @@
 // Chargement, validation et préparation des fichiers src/sites/*.json.
 // Toute erreur ici fait échouer la construction, avec un message lisible.
 import { siteSchema, GAMMES, type Site, type Gamme } from './schema';
+import { MODE_APERCU, lireApercus } from './apercu';
 import { typoFr } from './typo-fr';
 
 const A_VERIFIER = '[À VÉRIFIER]';
@@ -73,7 +74,8 @@ function valider(fichier: string, brut: unknown): Site {
 
   const attendu = fichier.split('/').pop()!.replace(/\.json$/, '');
   if (site.slug !== attendu) erreurs.push(`slug « ${site.slug} » différent du nom du fichier « ${attendu} »`);
-  if (!site.slug.startsWith(`${site.secteur}-`))
+  if (MODE_APERCU && !site.apercu) erreurs.push('mode aperçu : le champ « apercu » est obligatoire');
+  if (!site.apercu && !site.slug.startsWith(`${site.secteur}-`))
     erreurs.push(`le slug doit commencer par le secteur « ${site.secteur}- »`);
 
   site.realisations.forEach((r, i) => {
@@ -130,12 +132,16 @@ function valider(fichier: string, brut: unknown): Site {
 
 const modules = import.meta.glob<{ default: unknown }>('../sites/*.json', { eager: true });
 
-const SITES: Site[] = Object.entries(modules)
-  .filter(([chemin]) => !chemin.split('/').pop()!.startsWith('_'))
-  .map(([chemin, mod]) => valider(chemin.replace('../', 'src/'), mod.default))
-  .sort((a, b) => a.secteur.localeCompare(b.secteur) || GAMMES.indexOf(a.gamme) - GAMMES.indexOf(b.gamme));
+// Mode aperçu (APERCUS_DIR) : seuls les aperçus de ce dossier sont construits, jamais les modèles.
+const SITES: Site[] = (
+  MODE_APERCU
+    ? lireApercus().map(({ fichier, brut }) => valider(fichier, brut))
+    : Object.entries(modules)
+        .filter(([chemin]) => !chemin.split('/').pop()!.startsWith('_'))
+        .map(([chemin, mod]) => valider(chemin.replace('../', 'src/'), mod.default))
+).sort((a, b) => a.secteur.localeCompare(b.secteur) || GAMMES.indexOf(a.gamme) - GAMMES.indexOf(b.gamme));
 
-{
+if (!MODE_APERCU) {
   const vus = new Map<string, string>();
   for (const s of SITES) {
     const cle = `${s.secteur}/${s.gamme}`;

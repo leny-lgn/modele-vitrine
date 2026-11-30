@@ -23,7 +23,7 @@ import Arguments from '../../components/commun/Arguments.astro';
 import type { Site, CleePage } from '../../lib/schema';
 import { lienSite } from '../../lib/liens';
 import { echapper, marquerAVerifier } from '../../lib/texte';
-import { imageExiste } from '../../lib/images.mjs';
+import { imageExiste, dossierImages } from '../../lib/images.mjs';
 import { lienChantier, groupeDePage, chantierVedette, infosArtisan } from '../../lib/premium';
 
 interface Props {
@@ -41,7 +41,7 @@ const urgences = site.urgences?.actif ? site.urgences : undefined;
 
 const hero = site.images.hero;
 // Démo sans photo : le cadre (chemin, prompt, bouton Copier) reste lisible au-dessus de la plaque.
-const heroAttente = !!hero && !imageExiste(site.slug, hero.fichier);
+const heroAttente = !!hero && !imageExiste(dossierImages(site), hero.fichier);
 const imgInstallation = installation?.image ? site.images[installation.image] : undefined;
 const imgRenovation = renovation?.image ? site.images[renovation.image] : undefined;
 const imgArtisan = site.images.artisan;

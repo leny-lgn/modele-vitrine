@@ -25,7 +25,7 @@ const m = marquerAVerifier;
       <dt>Forme juridique</dt>
       <dd set:html={m(ml.formeJuridique)} />
       <dt>Adresse</dt>
-      <dd>{rue}, {codePostal}&nbsp;{ville}</dd>
+      {site.apercu ? <dd set:html={m(`${rue}, ${codePostal}\u00a0${ville}`)} /> : <dd>{rue}, {codePostal}&nbsp;{ville}</dd>}
       <dt>Téléphone</dt>
       <dd class="chiffres">{telephoneFr(site.telephone)}</dd>
       {

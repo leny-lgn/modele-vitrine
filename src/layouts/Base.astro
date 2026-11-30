@@ -10,7 +10,8 @@ import PiedDePage from '../components/commun/PiedDePage.astro';
 import Appeler from '../components/commun/Appeler.astro';
 import BandeauDemo from '../components/demo/BandeauDemo.astro';
 import MenuModeles from '../components/demo/MenuModeles.astro';
-import { imageExiste, urlImage } from '../lib/images.mjs';
+import BandeauApercu from '../components/demo/BandeauApercu.astro';
+import { imageExiste, urlImage, dossierImages } from '../lib/images.mjs';
 import { telephoneFr } from '../lib/typo-fr';
 import { infosSecteur } from '../lib/secteurs';
 
@@ -27,7 +28,7 @@ const titreComplet = titre ? `${titre} — ${site.nom}` : `${site.nom} — ${sit
 const descriptionPage =
   description ?? site.description ?? `${site.accroche}. Appeler le ${telephoneFr(site.telephone)}.`;
 const police = infosSecteur(site.secteur).police;
-const favicon = imageExiste(site.slug, 'favicon.svg') ? urlImage(site.slug, 'favicon.svg') : '/favicon.svg';
+const favicon = imageExiste(dossierImages(site), 'favicon.svg') ? urlImage(dossierImages(site), 'favicon.svg') : '/favicon.svg';
 ---
 
 <!doctype html>
@@ -42,13 +43,13 @@ const favicon = imageExiste(site.slug, 'favicon.svg') ? urlImage(site.slug, 'fav
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-    <BandeauDemo demo={site.demo} />
+    {site.apercu ? <BandeauApercu apercu={site.apercu} /> : <BandeauDemo demo={site.demo} />}
     <slot name="entete" />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
     <PiedDePage site={site} page={page} />
     <Appeler site={site} variante="barre" />
-    {site.demo && <MenuModeles site={site} />}
+    {site.demo && !site.apercu && <MenuModeles site={site} />}
   </body>
 </html>
